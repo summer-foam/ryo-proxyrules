@@ -1,0 +1,71 @@
+name: Build and publish Mihomo rules
+
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-rules
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download and verify Mihomo
+        env:
+          MIHOMO_VERSION: v1.19.34
+          MIHOMO_SHA256: 223fab877e5795ce780ba39902e5f0b1113c1256ae244a7160f1165e017e9ccc
+        run: |
+          asset="mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 120 \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/${asset}" \
+            -o "$RUNNER_TEMP/$asset"
+          printf '%s  %s\n' "$MIHOMO_SHA256" "$RUNNER_TEMP/$asset" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+      - name: Read release baseline
+        id: baseline
+        run: |
+          remote=$(git ls-remote --refs origin refs/heads/release)
+          sha=${remote%%$'\t'*}
+          if [[ -n "$sha" ]]; then
+            git fetch --no-tags --depth=1 origin "$sha"
+            git show "${sha}:manifest.json" > "$RUNNER_TEMP/baseline.json"
+          fi
+          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+      - name: Fetch, compile and validate rules
+        run: |
+          args=(--mihomo "$RUNNER_TEMP/mihomo")
+          if [[ -f "$RUNNER_TEMP/baseline.json" ]]; then
+            args+=(--baseline "$RUNNER_TEMP/baseline.json")
+          fi
+          python scripts/build.py "${args[@]}"
+      - name: Publish a single-commit release branch
+        env:
+          BASELINE_SHA: ${{ steps.baseline.outputs.sha }}
+        run: |
+          export GIT_AUTHOR_NAME=github-actions[bot] GIT_COMMITTER_NAME=github-actions[bot]
+          export GIT_AUTHOR_EMAIL=41898282+github-actions[bot]@users.noreply.github.com
+          export GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
+          export GIT_INDEX_FILE="$RUNNER_TEMP/rules-release.index"
+          git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$GITHUB_WORKSPACE/dist" \
+            -C "$GITHUB_WORKSPACE/dist" add -f -- *.mrs sub-clash-rules.yaml manifest.json
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Build rules from $GITHUB_SHA")
+          git push --force-with-lease="refs/heads/release:$BASELINE_SHA" origin "$commit:refs/heads/release"
+      - name: Report counts
+        run: |
+          python -c 'import json; m=json.load(open("dist/manifest.json")); print("\n".join(f"- {k}: {v:,}" for k,v in m["counts"].items()))' \
+            >> "$GITHUB_STEP_SUMMARY"

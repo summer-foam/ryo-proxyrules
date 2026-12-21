@@ -1,0 +1,1 @@
+# Domain patterns to remove from the general proxy set.

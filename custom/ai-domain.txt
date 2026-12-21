@@ -1,0 +1,3 @@
+# Extra AI domain patterns, excluding .cn.
++.byteintlapi.com
++.vape.gg

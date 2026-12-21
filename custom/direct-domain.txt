@@ -1,0 +1,23 @@
+# Mihomo domain patterns for forced DIRECT.
+# MetaCubeX google.mrs otherwise wins over cn-direct for the Chinese site.
++.google.cn
+# The Chinese Apple storefront also appears in the global Apple service set.
++.apple.com.cn
++.4kcz.com
++.abuseipdb.com
++.db-ip.com
++.g1hf.top
++.ip2location.com
++.ipapi.com
++.iplark.com
++.ippure.com
++.ipqsnet.com
++.ipqualityscore.com
++.meowvps.com
++.minemen.club
++.opentrackr.org
++.scamalytics.com
++.syuu.net
++.trackerlist.com
+cdn.zenithgrid.co
+mc.hypixel.net

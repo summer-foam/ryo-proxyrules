@@ -1,0 +1,15 @@
+# Extra domain patterns for Proxies.
++.badlion.net
++.drip.gg
++.gradle.org
++.lsposed.org
++.luckperms.net
++.lunarclient.com
++.lunarclientcdn.com
++.lunarclientprod.com
++.neverlack.in
++.opalxterminus.com
++.overwolf.com
++.riseclient.com
++.steamstat.us
++.vantage.rip

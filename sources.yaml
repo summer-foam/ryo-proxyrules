@@ -1,0 +1,76 @@
+repository: summer-foam/ryo-proxyrules
+mihomo: v1.19.34
+exclude_download:
+  - {format: sukka-domainset, url: 'https://ruleset-mirror.skk.moe/List/domainset/download.conf'}
+  - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/non_ip/download.conf', allow_empty: true}
+core:
+  private-domain:
+    behavior: domain
+    minimum: 90
+    sources:
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/non_ip/lan.conf'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list'}
+  private-ip:
+    behavior: ipcidr
+    minimum: 16
+    sources:
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/ip/lan.conf'}
+      - {format: ipcidr, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list'}
+  cn-override:
+    behavior: domain
+    minimum: 550
+    sources:
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-cn.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.list'}
+      - {format: sukka-domainset, url: 'https://ruleset-mirror.skk.moe/List/domainset/apple_cdn.conf'}
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/non_ip/microsoft_cdn.conf'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/games-cn.list'}
+  cn-direct:
+    behavior: domain
+    minimum: 65000
+    sources:
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/non_ip/domestic.conf'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list'}
+  cn-ip:
+    behavior: ipcidr
+    minimum: 3200
+    sources:
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/ip/china_ip.conf'}
+      - {format: classical, url: 'https://ruleset-mirror.skk.moe/List/ip/china_ip_ipv6.conf'}
+      - {format: ipcidr, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list'}
+  ai:
+    behavior: domain
+    minimum: 230
+    sources:
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml', exclude: ['+.anthropic.com.cn']}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list'}
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list'}
+  proxy:
+    behavior: domain
+    minimum: 16000
+    sources:
+      - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.list'}
+mirrors:
+  netflix: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs'}
+  hbo: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs'}
+  disney: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs'}
+  youtube: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs'}
+  bahamut: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.mrs'}
+  bilibili: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.mrs'}
+  mytvsuper: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mytvsuper.mrs'}
+  steam: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs'}
+  epic: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/epicgames.mrs'}
+  xbox: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xbox.mrs'}
+  playstation: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/playstation.mrs'}
+  microsoft: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs'}
+  apple: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs'}
+  google: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs'}
+  tiktok: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs'}
+  telegram: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs'}
+  crypto: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.mrs'}
+  scholar: {format: mrs, behavior: domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs'}
+  telegram-ip: {format: mrs, behavior: ipcidr, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs'}

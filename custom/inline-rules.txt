@@ -1,0 +1,7 @@
+# Additional exact policy and process rules.
+DOMAIN,www.xmind.app,REJECT
+DOMAIN-SUFFIX,localts.store,HBO
+PROCESS-NAME,HipsDaemon.exe,🎯Direct
+PROCESS-NAME,HipsTray.exe,🎯Direct
+PROCESS-NAME,wsctrlsvc.exe,🎯Direct
+PROCESS-NAME,zerotier-one.exe,🎯Direct

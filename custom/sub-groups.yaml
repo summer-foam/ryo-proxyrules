@@ -1,0 +1,128 @@
+- name: Proxies
+  type: select
+  include-all-proxies: true
+- name: Netflix
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: HBO
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: DisneyPlus
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: YouTube
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Bahamut
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Bilibili
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: MyTVSuper
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: AI
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Telegram
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Crypto
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Steam
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Epic
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Xbox
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: PlayStation
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Microsoft
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: Scholar
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Apple
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: Google
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Tiktok
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: 🎯Direct
+  type: select
+  proxies:
+  - DIRECT
+  - Proxies
+- name: ✈️Final
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
