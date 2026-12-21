@@ -30,7 +30,9 @@ IP_KINDS = {"IP-CIDR", "IP-CIDR6"}
 LABEL = re.compile(r"[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?", re.ASCII)
 EXPECTED = {
     DIRECT: """www.12306.cn www.gov.cn www.feishu.cn chat.deepseek.com google.cn
-               apple.com.cn jd.hk tmall.hk cdn-ali.content.steamchina.com wanfangdata.com.cn""".split(),
+               apple.com.cn jd.hk tmall.hk cdn-ali.content.steamchina.com wanfangdata.com.cn
+               bj1.api.bing.com windowsupdate.microsoft.com dcn01.ps4.update.playstation.net
+               dcn01.ps5.update.playstation.net cm.steampowered.com""".split(),
     "AI": "chatgpt.com claude.ai cursor.com grok.com trae.ai".split(),
     "Proxies": ["github.com", "x.com"],
     "YouTube": ["youtube.com"],
@@ -192,8 +194,10 @@ def audit(domain_sets):
                 # The narrower pattern is the intersection.
                 intersection = foreign if (domestic, foreign) in domestic_covers else domestic
                 safeguarded = cn_name == "cn-override" or next(override.covering(intersection), None) is not None
+                child_conflict = parts(domestic)[0].endswith("." + parts(foreign)[0])
                 details.append({
                     "domestic": domestic, "service_rule": foreign, "override_covers_intersection": safeguarded,
+                    "domestic_child": child_conflict,
                 })
             result[f"{cn_name}/{service}"] = {
                 "overlaps": len(details),
@@ -460,6 +464,12 @@ def main():
         counts = {name: len(entries) for name, entries in (domains | networks).items()}
         changes = check_counts(counts, core, baseline)
         conflicts = audit(domains)
+        pending_overrides = sorted({
+            row["domestic"] for report in conflicts.values() for row in report["pairs"]
+            if row["domestic_child"] and not row["override_covers_intersection"]
+        })
+        require(not pending_overrides, "CN child domains need explicit cn-override entries: "
+                + ", ".join(pending_overrides))
         custom_inline = list(dict.fromkeys(lines(custom_path / "inline-rules.txt") +
                                           sorted(increments.get("inline-rules.txt", ()))))
         template = generate(sources, custom_inline)
