@@ -44,7 +44,11 @@ core:
     behavior: domain
     minimum: 230
     sources:
-      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml', exclude: ['+.anthropic.com.cn']}
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global-coding.yaml', exclude_suffixes: ['cn']}
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global-model.yaml', exclude_suffixes: ['cn']}
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-flow.yaml', exclude_suffixes: ['cn']}
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-flow-music.yaml', exclude_suffixes: ['cn']}
+      - {format: classical-yaml, url: 'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-tts.yaml', exclude_suffixes: ['cn']}
       - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.list'}
       - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.list'}
       - {format: mihomo-domain, url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.list'}

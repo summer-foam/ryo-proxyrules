@@ -390,12 +390,27 @@ def main():
     def parse_source(spec, behavior):
         url = spec["url"]
         entries, stats = parse(fetched[url][0], spec["format"], behavior)
-        require(entries or spec.get("allow_empty", False), f"No {behavior} entries: {url}")
         excluded = entries.intersection(spec.get("exclude", []))
         entries.difference_update(excluded)
         if excluded:
             stats["source-exclusion"] += len(excluded)
-        upstream[url].update({"format": spec["format"], "entries": len(entries), "discarded": dict(stats)})
+        suffixes = tuple(
+            normalize_domain(s.removeprefix("+.").removeprefix("."))
+            for s in spec.get("exclude_suffixes", ())
+        )
+        require(behavior == "domain" or not suffixes, f"exclude_suffixes requires domain behavior: {url}")
+        suffix_excluded = {
+            rule for rule in entries
+            if any((host := parts(rule)[0]) == s or host.endswith("." + s) for s in suffixes)
+        } if suffixes else set()
+        entries.difference_update(suffix_excluded)
+        if suffix_excluded:
+            stats["suffix-exclusion"] += len(suffix_excluded)
+        require(entries or spec.get("allow_empty", False), f"No {behavior} entries: {url}")
+        meta = {"format": spec["format"], "entries": len(entries), "discarded": dict(stats)}
+        if excluded or suffix_excluded:
+            meta["excluded"] = sorted(excluded | suffix_excluded)
+        upstream[url].update(meta)
         return entries
 
     with tempfile.TemporaryDirectory(prefix="ryo-rules-") as temp:

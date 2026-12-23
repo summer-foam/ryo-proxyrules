@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 20 * * *'
   workflow_dispatch:
+    inputs:
+      reset_baseline:
+        description: 'Skip ±30% baseline variation check against current release'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -46,9 +52,11 @@ jobs:
           fi
           printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
       - name: Fetch, compile and validate rules
+        env:
+          RESET_BASELINE: ${{ inputs.reset_baseline }}
         run: |
           args=(--mihomo "$RUNNER_TEMP/mihomo")
-          if [[ -f "$RUNNER_TEMP/baseline.json" ]]; then
+          if [[ -f "$RUNNER_TEMP/baseline.json" && "$RESET_BASELINE" != "true" ]]; then
             args+=(--baseline "$RUNNER_TEMP/baseline.json")
           fi
           python scripts/build.py "${args[@]}"
