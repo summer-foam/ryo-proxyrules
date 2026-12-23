@@ -18,9 +18,9 @@ python scripts/build.py --mihomo /path/to/mihomo
 python scripts/generate_sub_template.py
 ```
 
-构建产物在 `dist/`。传入 `--baseline` 可与上一次发布比较。核心规则集超出 ±30% 或跌破各自安全下限时，构建失败。发布前会校验所有 MRS、订阅模板和核心路由。公开仓库连续 60 天无活动时，GitHub 可能停用计划任务。可在 Actions 中重新启用并手动触发。
+构建产物在 `dist/`。传入 `--baseline` 可与上一次发布比较。核心规则集超出 ±30% 或跌破各自安全下限时，构建失败。发布前会校验所有 MRS、订阅模板和核心路由。公开仓库连续 60 天无活动时，GitHub 可能停用计划任务。可在 Actions 中重新启用并手动触发。手动触发时可勾选 `reset_baseline` 跳过一次 ±30% 基线波动校验以刷新发布基线。
 
-`sources.yaml` 声明每个源的解析格式和上游路径。`custom/` 提供额外的域名、IP、内联规则以及排除列表。审计记录应用集合与 CN 的重叠。前置服务父域覆盖 CN 直连子域时，构建要求在 `cn-override` 显式覆盖该交集。其他交集按规则顺序处理。在 VPSDance 的全球 AI 源中明确排除 `anthropic.com.cn`，其余新增的 `.cn` 和被禁的宽泛后缀会触发失败。
+`sources.yaml` 声明每个源的解析格式和上游路径。`custom/` 提供额外的域名、IP、内联规则以及排除列表。审计记录应用集合与 CN 的重叠。前置服务父域覆盖 CN 直连子域时，构建要求在 `cn-override` 显式覆盖该交集。其他交集按规则顺序处理。VPSDance 仅订阅编程、模型及 Google AI 媒体细分源，并通过 `exclude_suffixes` 自动剔除 `.cn` 域名（记录于构建清单）；其余 AI 源与自定义规则中出现的 `.cn` 及被禁的宽泛后缀仍会触发失败。
 
 ## 上游与许可证
 
