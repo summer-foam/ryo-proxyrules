@@ -1,0 +1,422 @@
+proxy-groups:
+- name: Proxies
+  type: select
+  include-all-proxies: true
+- name: Netflix
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: HBO
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: DisneyPlus
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: YouTube
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Bahamut
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Bilibili
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: MyTVSuper
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: AI
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Telegram
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Crypto
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Steam
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Epic
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Xbox
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: PlayStation
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Microsoft
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: Scholar
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Apple
+  type: select
+  proxies:
+  - 🎯Direct
+  - Proxies
+  include-all-proxies: true
+- name: Google
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: Tiktok
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+- name: 🎯Direct
+  type: select
+  proxies:
+  - DIRECT
+  - Proxies
+- name: ✈️Final
+  type: select
+  proxies:
+  - Proxies
+  - 🎯Direct
+  include-all-proxies: true
+rule-providers:
+  private-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/private-domain.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/private-domain.mrs
+  private-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/private-ip.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/private-ip.mrs
+  cn-override:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/cn-override.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/cn-override.mrs
+  cn-direct:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/cn-direct.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/cn-direct.mrs
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/cn-ip.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/cn-ip.mrs
+  ai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/ai.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/ai.mrs
+  proxy:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/proxy.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/proxy.mrs
+  netflix:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/netflix.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/netflix.mrs
+  hbo:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/hbo.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/hbo.mrs
+  disney:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/disney.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/disney.mrs
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/youtube.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/youtube.mrs
+  bahamut:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/bahamut.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/bahamut.mrs
+  bilibili:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/bilibili.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/bilibili.mrs
+  mytvsuper:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/mytvsuper.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/mytvsuper.mrs
+  steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/steam.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/steam.mrs
+  epic:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/epic.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/epic.mrs
+  xbox:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/xbox.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/xbox.mrs
+  playstation:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/playstation.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/playstation.mrs
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/microsoft.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/microsoft.mrs
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/apple.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/apple.mrs
+  google:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/google.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/google.mrs
+  tiktok:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/tiktok.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/tiktok.mrs
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/telegram.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/telegram.mrs
+  crypto:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/crypto.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/crypto.mrs
+  scholar:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/scholar.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/scholar.mrs
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/summer-foam/ryo-proxyrules/release/telegram-ip.mrs
+    proxy: Proxies
+    interval: 86400
+    path: ./ruleset/telegram-ip.mrs
+rules:
+- DOMAIN-SUFFIX,push.apple.com,Proxies
+- DOMAIN-SUFFIX,ping0.cc,🎯Direct
+- DOMAIN,github.com,Proxies
+- PROCESS-NAME,Weixin.exe,🎯Direct
+- PROCESS-NAME,WeChat.exe,🎯Direct
+- PROCESS-NAME,QQ.exe,🎯Direct
+- PROCESS-NAME,com.tencent.mm,🎯Direct
+- PROCESS-NAME,com.tencent.mobileqq,🎯Direct
+- DOMAIN,www.xmind.app,REJECT
+- DOMAIN-SUFFIX,localts.store,HBO
+- PROCESS-NAME,HipsDaemon.exe,🎯Direct
+- PROCESS-NAME,HipsTray.exe,🎯Direct
+- PROCESS-NAME,wsctrlsvc.exe,🎯Direct
+- PROCESS-NAME,zerotier-one.exe,🎯Direct
+- RULE-SET,private-domain,🎯Direct
+- RULE-SET,cn-override,🎯Direct
+- RULE-SET,ai,AI
+- RULE-SET,telegram,Telegram
+- RULE-SET,netflix,Netflix
+- RULE-SET,hbo,HBO
+- RULE-SET,disney,DisneyPlus
+- RULE-SET,youtube,YouTube
+- RULE-SET,bahamut,Bahamut
+- RULE-SET,mytvsuper,MyTVSuper
+- RULE-SET,crypto,Crypto
+- RULE-SET,tiktok,Tiktok
+- RULE-SET,scholar,Scholar
+- RULE-SET,google,Google
+- RULE-SET,bilibili,Bilibili
+- RULE-SET,apple,Apple
+- RULE-SET,microsoft,Microsoft
+- RULE-SET,steam,Steam
+- RULE-SET,epic,Epic
+- RULE-SET,xbox,Xbox
+- RULE-SET,playstation,PlayStation
+- RULE-SET,cn-direct,🎯Direct
+- DOMAIN-SUFFIX,cn,🎯Direct
+- RULE-SET,proxy,Proxies
+- RULE-SET,private-ip,🎯Direct,no-resolve
+- RULE-SET,telegram-ip,Telegram,no-resolve
+- RULE-SET,cn-ip,🎯Direct
+- MATCH,✈️Final
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - rule-set:private-domain
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  nameserver:
+  - https://1.1.1.1/dns-query#Proxies
+  - https://8.8.8.8/dns-query#Proxies
+  nameserver-policy:
+    rule-set:cn-override,cn-direct,private-domain:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+  skip-domain:
+  - +.push.apple.com
+  - Mijia Cloud
