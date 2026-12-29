@@ -24,6 +24,8 @@ CUSTOM = {
     "ai": "ai-domain.txt", "proxy": "proxy-domain.txt",
 }
 AI_DENIED = {"microsoft.com", "bing.com", "googleapis.com", "amazonaws.com"}
+NO_AUTO_PROMOTE = {"ai", "telegram"}
+MAX_AUTO_PROMOTED = 32
 FORMATS = {"classical", "classical-yaml", "mihomo-domain", "sukka-domainset", "ipcidr"}
 DOMAIN_KINDS = {"DOMAIN", "DOMAIN-SUFFIX"}
 IP_KINDS = {"IP-CIDR", "IP-CIDR6"}
@@ -194,7 +196,11 @@ def audit(domain_sets):
                 # The narrower pattern is the intersection.
                 intersection = foreign if (domestic, foreign) in domestic_covers else domestic
                 safeguarded = cn_name == "cn-override" or next(override.covering(intersection), None) is not None
-                child_conflict = parts(domestic)[0].endswith("." + parts(foreign)[0])
+                foreign_host = parts(foreign)[0]
+                same_root_covered = any(
+                    parts(c)[0] == foreign_host for c in cn_index.covering("." + foreign_host)
+                )
+                child_conflict = parts(domestic)[0].endswith("." + foreign_host) and not same_root_covered
                 details.append({
                     "domestic": domestic, "service_rule": foreign, "override_covers_intersection": safeguarded,
                     "domestic_child": child_conflict,
@@ -464,6 +470,23 @@ def main():
                 f"AI rule violates suffix policy: {rule}",
             )
 
+        auto_promoted = defaultdict(list)
+        pre_conflicts = audit(domains)
+        for service in SERVICES:
+            if service in NO_AUTO_PROMOTE:
+                continue
+            for row in pre_conflicts.get(f"cn-direct/{service}", {}).get("pairs", ()):
+                if row["domestic_child"] and not row["override_covers_intersection"]:
+                    auto_promoted[row["domestic"]].append({
+                        "service": service, "service_rule": row["service_rule"],
+                    })
+        require(
+            len(auto_promoted) <= MAX_AUTO_PROMOTED,
+            f"Auto-promoted cn-override entries ({len(auto_promoted)}) exceed limit {MAX_AUTO_PROMOTED}: "
+            + ", ".join(sorted(auto_promoted)),
+        )
+        domains["cn-override"].update(auto_promoted)
+
         for name, spec in core.items():
             behavior = spec["behavior"]
             target = domains if behavior == "domain" else networks
@@ -509,7 +532,9 @@ def main():
             "built_at": datetime.now(timezone.utc).isoformat(),
             "mihomo": sources["mihomo"],
             "counts": counts, "core_variation": changes, "upstream": upstream,
-            "discarded": discarded, "conflicts": conflicts, "route_assertions": assertions,
+            "discarded": discarded,
+            "auto_promoted_cn_overrides": dict(sorted(auto_promoted.items())),
+            "conflicts": conflicts, "route_assertions": assertions,
             "sha256": checksums,
         }
         (artifacts / "manifest.json").write_bytes(
